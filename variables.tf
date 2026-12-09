@@ -8,6 +8,11 @@ Optional:
     - additional_email_recipients
     - enabled
     - send_emails_to_subscription_owners
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +21,12 @@ EOT
     additional_email_recipients        = optional(set(string))
     enabled                            = optional(bool)
     send_emails_to_subscription_owners = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
