@@ -34,8 +34,15 @@ EOT
         contains(["Slow page load time", "Slow server response time", "Long dependency duration", "Degradation in server response time", "Degradation in dependency duration", "Degradation in trace severity ratio", "Abnormal rise in exception volume", "Potential memory leak detected", "Potential security issue detected", "Abnormal rise in daily data volume"], v.name)
       )
     ])
-    error_message = "must be one of: Slow page load time, Slow server response time, Long dependency duration, Degradation in server response time, Degradation in dependency duration, Degradation in trace severity ratio, Abnormal rise in exception volume, Potential memory leak detected, Potential security issue detected, Abnormal rise in daily data volume"
+    error_message = "must be one of: \"Slow page load time\", \"Slow server response time\", \"Long dependency duration\", \"Degradation in server response time\", \"Degradation in dependency duration\", \"Degradation in trace severity ratio\", \"Abnormal rise in exception volume\", \"Potential memory leak detected\", \"Potential security issue detected\", \"Abnormal rise in daily data volume\""
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.application_insights_smart_detection_rules : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.application_insights_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
